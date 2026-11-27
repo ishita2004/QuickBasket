@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 
 const port = Number(process.env.DEMO_PORT ?? 8080);
+const host = process.env.DEMO_HOST ?? "127.0.0.1";
 const geminiModel = process.env.GEMINI_MODEL || "gemini-3-flash-preview";
 const publicDirectory = resolve("apps/demo-server/public");
 const products = new Map();
@@ -485,7 +486,7 @@ const server = createServer(async (request, response) => {
   send(response, 404, { error: "Route not found" });
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`QuickBasket is running at http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`QuickBasket is listening on ${host}:${port}`);
   console.log("Demo mode: cart is saved in this browser; no external services or AI provider required.");
 });

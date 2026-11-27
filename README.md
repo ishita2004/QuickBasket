@@ -34,14 +34,23 @@ The demo also includes an optional Gemini-powered recipe suggestion in the baske
 
 The demo checkout validates a delivery address, offers delivery time and demo payment choices, applies the `HELLO10` discount, and confirms an in-memory order. No real payment is processed or delivery scheduled, and demo orders are cleared when the server restarts.
 
-## Local setup
+## Run the application with Docker
 
-1. Copy `.env.example` to `.env` and set unique credentials and signing keys. `INTERNAL_JWT_SECRET` and `GATEWAY_JWT_SECRET` must be long random values; they are required and are never committed.
-2. Set `CATALOG_DATABASE_URL`, `MEDIA_MONGODB_URL`, `RABBITMQ_URL`, `S3_ENDPOINT`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, and `PUBLIC_MEDIA_BASE_URL`. For host-run apps, example URL shapes are `postgresql://<catalog-user>:<catalog-password>@localhost:5432/catalog`, `mongodb://<media-user>:<media-password>@localhost:27018/media_jobs?authSource=admin`, `amqp://<rabbit-user>:<rabbit-password>@localhost:5672`, and `http://localhost:9000`. The S3 access key/secret must match the MinIO root credentials. For apps running in containers, use Compose service DNS names and container ports. AI credentials are optional: without them, services still start and image requests use the configured placeholder. To enable generation, configure `OPENAI_API_KEY` (optionally `OPENAI_BASE_URL`) or all Azure OpenAI settings.
-3. Start infrastructure using `docker compose up -d`.
-4. Run `npm install`, then start each app in its own terminal with `npm run dev:catalog` and `npm run dev:media`. If you do not have an LLM key yet, leave the AI credential fields blank; generated image requests will use the fallback placeholder URL.
+Docker Engine and Docker Compose are required. The demo server, catalog service, and GenAI media service each have a Dockerfile; Compose also starts PostgreSQL, MongoDB, Redis, RabbitMQ, and MinIO. The gateway and standalone basket/order service are not implemented yet.
 
-The service URLs default to `http://localhost:8081` (catalog) and `http://localhost:8083` (media). Configure a development API gateway to issue short-lived HS256 tokens with issuer `api-gateway` and audience matching the target service. Never expose the signing secrets to untrusted clients.
+1. Copy `.env.example` to `.env`. Set unique URL-safe passwords for the local databases, RabbitMQ, and MinIO, plus different long random values for `INTERNAL_JWT_SECRET` and `GATEWAY_JWT_SECRET`. Keep `.env` private; it is ignored by Git. Leave OpenAI/Azure settings blank to use the image placeholder fallback. The optional `GEMINI_API_KEY` enables recipes in the demo storefront.
+2. From the project root, build and start the application and its infrastructure:
+
+   ```powershell
+   docker compose up --build -d
+   ```
+
+3. Open the storefront at `http://localhost:8080`. Other service health endpoints are `http://localhost:8081/health` (catalog) and `http://localhost:8083/health` (media). RabbitMQ management is at `http://localhost:15672`; MinIO console is at `http://localhost:9001`.
+4. To follow container startup, run `docker compose logs -f demo-server catalog-service genai-media-service`. Stop the stack with `docker compose down`; add `-v` only if you intentionally want to delete persistent database and object-storage volumes.
+
+Compose builds images from the repository root and uses internal service DNS names for container-to-container connections. It uses archived Bitnami legacy MinIO images for local development; these are unmaintained and must not be used for production. MinIO creates the `generated-media` bucket and enables public object reads for generated product images. Image generation credentials are optional; without OpenAI/Azure settings, requests degrade to the configured placeholder. The currently running demo and microservices are independent: the storefront's demo catalog and in-memory orders are not backed by the catalog microservice. Catalog product endpoints require an API-gateway JWT; no gateway/token issuer is included in this scaffold.
+
+For running the demo directly with Node.js instead of Docker, use `npm run dev:demo`.
 
 ## Asynchronous product image flow
 
@@ -60,4 +69,4 @@ The transactional outbox prevents losing the request between the catalog databas
 - `GET /v1/images/jobs/:jobId` — protected job status lookup.
 - `GET /health` — liveness endpoint.
 
-`docker-compose.yml` provisions isolated catalog and orders PostgreSQL instances, basket MongoDB and Redis, media-job MongoDB, RabbitMQ, and MinIO. The application containers are run separately for quick local development.
+`docker-compose.yml` provisions isolated catalog and orders PostgreSQL instances, basket MongoDB and Redis, media-job MongoDB, RabbitMQ, and MinIO, alongside the demo, catalog, and GenAI media application containers.
