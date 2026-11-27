@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>QuickBasket — groceries in minutes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="QuickBasket home">
+        <span class="brand-mark">q</span>
+        <span>quick<span class="brand-green">basket</span></span>
+      </a>
+      <button class="delivery-location" id="locationButton" type="button">
+        <span class="location-pin">⌖</span>
+        <span class="location-copy"><strong>Delivery to</strong><span>Home · Indiranagar, Bengaluru</span></span>
+        <span class="chevron">⌄</span>
+      </button>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search for atta, eggs, snacks..." autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+      <button class="account-button" type="button" aria-label="Account"><span>☺</span><span>Sign in</span></button>
+      <button class="cart-button" id="cartButton" type="button" aria-label="Open shopping basket">
+        <span class="cart-icon">▱</span><span>Basket</span><b id="cartCount">0</b>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Welcome offer">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="sparkle">✳</span> YOUR NEIGHBOURHOOD, DELIVERED</div>
+          <h1>Good things.<br><span>At your door.</span></h1>
+          <p>Everyday groceries and little joys, delivered before you can say “what’s for dinner?”</p>
+          <button class="hero-cta" id="shopNowButton" type="button">Shop fresh picks <span>→</span></button>
+          <div class="hero-assurance"><span>✓</span> Freshness you can count on <i></i> Free delivery over ₹499</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-circle"></div>
+          <div class="hero-sun"></div>
+          <div class="hero-bag"><div class="bag-handle"></div><span class="hero-fruit fruit-one">🍊</span><span class="hero-fruit fruit-two">🥬</span><span class="hero-fruit fruit-three">🥖</span><span class="hero-fruit fruit-four">🥑</span><span class="bag-smile">☺</span></div>
+          <div class="floating-note note-top"><span>✦</span> picked fresh today</div>
+          <div class="floating-note note-bottom"><b>10–20</b><span>min delivery</span></div>
+          <span class="art-spark spark-a">✳</span><span class="art-spark spark-b">✦</span>
+        </div>
+        <div class="hero-pagination"><b></b><i></i><i></i></div>
+      </section>
+
+      <section class="benefits" aria-label="Our promises">
+        <div><span class="benefit-icon green">◷</span><span><strong>At your door in minutes</strong><small>Quick, careful delivery</small></span></div>
+        <div><span class="benefit-icon yellow">✳</span><span><strong>Freshness, always</strong><small>Picked with a little love</small></span></div>
+        <div><span class="benefit-icon pink">♡</span><span><strong>Good prices daily</strong><small>More joy in every basket</small></span></div>
+        <div><span class="benefit-icon blue">↺</span><span><strong>Easy returns</strong><small>We’ll make it right</small></span></div>
+      </section>
+
+      <section class="category-section">
+        <div class="section-heading"><div><span class="section-kicker">A LITTLE BIT OF EVERYTHING</span><h2>Shop by category</h2></div><button class="text-link" id="allCategoriesButton" type="button">View all <span>→</span></button></div>
+        <div class="category-list" id="categoryList"></div>
+      </section>
+
+      <section class="products-section" id="productsSection">
+        <div class="section-heading product-heading"><div><span class="section-kicker" id="productKicker">THE GOOD STUFF, RIGHT NOW</span><h2 id="productTitle">Fresh picks for you <span class="title-spark">✳</span></h2></div><div class="product-controls"><span class="results-count" id="resultsCount"></span><button class="round-control" id="previousProducts" aria-label="Previous products" type="button">←</button><button class="round-control" id="nextProducts" aria-label="Next products" type="button">→</button></div></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><span>🧺</span><h3>No goodies found</h3><p>Try another search or category.</p><button id="clearFilters" type="button">Clear filters</button></div>
+      </section>
+
+      <section class="bottom-banner">
+        <span class="banner-icon">✿</span><div><span class="section-kicker">A SMALL TREAT, ON US</span><h2>Your first basket gets <em>10% off.</em></h2><p>Use code <b>HELLO10</b> at checkout. Good food, better beginnings.</p></div><button type="button" id="offerButton">Sounds lovely <span>→</span></button><span class="banner-flower flower-one">✿</span><span class="banner-flower flower-two">✽</span>
+      </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">q</span><span>quick<span class="brand-green">basket</span></span></a><span>Good groceries. Good days. © 2026 QuickBasket</span><span>Made for your neighbourhood <b>♥</b></span></footer>
+
+    <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Your basket" aria-hidden="true">
+      <div class="drawer-header"><div><span class="section-kicker">YOUR GOODIES</span><h2>Your basket <span id="drawerItemCount"></span></h2></div><button id="closeCartButton" class="close-button" aria-label="Close basket" type="button">×</button></div>
+      <div class="delivery-progress"><div class="progress-label"><span id="deliveryMessage">Add items to start your basket</span><span>₹499 for free delivery</span></div><div class="progress-track"><span id="deliveryProgress"></span></div></div>
+      <div class="cart-items" id="cartItems"></div>
+      <section class="ai-recipe-card" id="aiRecipeCard">
+        <div class="ai-recipe-heading"><span class="ai-spark">✦</span><div><strong>A little AI kitchen magic</strong><small>Get a recipe from what’s in your basket</small></div></div>
+        <button class="ai-recipe-button" id="aiRecipeButton" type="button">✨ Suggest a recipe</button>
+        <p class="ai-recipe-result hidden" id="aiRecipeResult" aria-live="polite"></p>
+      </section>
+      <div class="cart-empty" id="cartEmpty"><span>🧺</span><h3>Your basket’s taking a nap</h3><p>Let’s find something lovely to fill it with.</p><button id="continueShopping" type="button">Find some goodies</button></div>
+      <div class="cart-footer hidden" id="cartFooter"><div class="bill-row"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div><div class="bill-row delivery-row"><span>Delivery</span><b id="deliveryCost">₹30</b></div><div class="bill-row total-row"><span>To pay</span><b id="cartTotal">₹0</b></div><button class="checkout-button" id="checkoutButton" type="button">Continue to checkout <span>→</span></button><small>↗ &nbsp; Safe, secure & simple checkout</small></div>
+    </aside>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

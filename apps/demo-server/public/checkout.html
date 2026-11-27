@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Checkout — QuickBasket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/checkout.css">
+  </head>
+  <body class="checkout-body">
+    <header class="checkout-header">
+      <a class="brand" href="/" aria-label="QuickBasket home"><span class="brand-mark">q</span><span>quick<span class="brand-green">basket</span></span></a>
+      <div class="checkout-steps"><span class="step-done">1 <b>Basket</b></span><i></i><span class="step-active">2 <b>Checkout</b></span><i></i><span>3 <b>Confirmation</b></span></div>
+      <a class="secure-label" href="/">← <span>Back to shop</span></a>
+    </header>
+
+    <main class="checkout-main" id="checkoutMain">
+      <div class="checkout-title"><span class="section-kicker">JUST A COUPLE MORE THINGS</span><h1>Checkout <span>✳</span></h1><p>You’re so close to something delicious.</p></div>
+      <div class="checkout-layout">
+        <form class="checkout-form" id="checkoutForm">
+          <section class="checkout-panel">
+            <div class="panel-heading"><span class="panel-number">1</span><div><h2>Where should we bring it?</h2><p>Your neighbourhood delivery, made personal.</p></div></div>
+            <div class="form-grid">
+              <label class="field full-field">Full name <span>*</span><input name="name" autocomplete="name" placeholder="e.g. Ananya Sharma" minlength="2" maxlength="100" required></label>
+              <label class="field">Mobile number <span>*</span><div class="phone-input"><span>🇮🇳 +91</span><input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="10-digit number" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" required></div></label>
+              <label class="field">Address label<select name="addressLabel"><option>Home</option><option>Work</option><option>Other</option></select></label>
+              <label class="field full-field">House / flat, street, area <span>*</span><textarea name="address" autocomplete="street-address" rows="2" minlength="8" maxlength="300" placeholder="Flat number, building, street and area" required></textarea></label>
+              <label class="field full-field">Nearby landmark <small>OPTIONAL</small><input name="landmark" placeholder="e.g. opposite the park"></label>
+            </div>
+            <div class="location-confirmation"><span>⌖</span><div><strong>Delivering to Indiranagar, Bengaluru</strong><small>Delivery address is used for this demo order only.</small></div><b>DEMO</b></div>
+          </section>
+
+          <section class="checkout-panel">
+            <div class="panel-heading"><span class="panel-number">2</span><div><h2>When would you like it?</h2><p>We’ll get your good stuff ready.</p></div></div>
+            <div class="option-stack">
+              <label class="choice-card selected"><input type="radio" name="deliverySlot" value="express" checked><span class="radio-dot"></span><span class="choice-icon">⚡</span><span class="choice-copy"><strong>As soon as possible</strong><small>Delivered in 15–25 minutes</small></span><b class="choice-price">FREE</b></label>
+              <label class="choice-card"><input type="radio" name="deliverySlot" value="scheduled"><span class="radio-dot"></span><span class="choice-icon">◷</span><span class="choice-copy"><strong>Schedule for later</strong><small>Today, 6:00–8:00 PM</small></span><b class="choice-price">FREE</b></label>
+            </div>
+          </section>
+
+          <section class="checkout-panel">
+            <div class="panel-heading"><span class="panel-number">3</span><div><h2>How would you like to pay?</h2><p>Choose a demo payment option.</p></div></div>
+            <div class="option-stack">
+              <label class="choice-card selected"><input type="radio" name="paymentMethod" value="cod" checked><span class="radio-dot"></span><span class="choice-icon">💵</span><span class="choice-copy"><strong>Cash on delivery</strong><small>Pay your delivery partner</small></span></label>
+              <label class="choice-card"><input type="radio" name="paymentMethod" value="upi-demo"><span class="radio-dot"></span><span class="choice-icon">📱</span><span class="choice-copy"><strong>UPI (demo only)</strong><small>No payment will be collected</small></span><span class="demo-pill">TEST MODE</span></label>
+            </div>
+            <p class="payment-note">🔒 &nbsp; This demo never collects card details or charges money.</p>
+          </section>
+          <p class="checkout-error hidden" id="checkoutError" role="alert"></p>
+          <button class="place-order-button mobile-place-order" type="submit">Place demo order <span>→</span></button>
+        </form>
+
+        <aside class="order-summary">
+          <div class="summary-heading"><div><span class="section-kicker">THE GOOD STUFF</span><h2>Your order</h2></div><a href="/" id="editBasket">Edit basket</a></div>
+          <div class="summary-items" id="summaryItems"></div>
+          <div class="coupon-box"><label for="couponInput">Got a little treat code?</label><div><input id="couponInput" placeholder="Enter code" autocomplete="off"><button type="button" id="applyCoupon">Apply</button></div><small id="couponMessage">HELLO10 gives you 10% off.</small></div>
+          <div class="summary-breakdown"><div><span>Subtotal</span><b id="summarySubtotal">₹0</b></div><div class="discount-row hidden" id="discountRow"><span>HELLO10 discount</span><b id="summaryDiscount">−₹0</b></div><div><span>Delivery</span><b class="free-text" id="summaryDelivery">FREE</b></div><div class="summary-total"><span>Total to pay</span><b id="summaryTotal">₹0</b></div></div>
+          <button class="place-order-button desktop-place-order" id="desktopPlaceOrder" type="submit" form="checkoutForm">Place demo order <span>→</span></button>
+          <p class="summary-footnote">♧ &nbsp; Freshness and good vibes, guaranteed.</p>
+        </aside>
+      </div>
+    </main>
+
+    <main class="confirmation-main hidden" id="confirmationMain">
+      <section class="confirmation-card">
+        <div class="confirmation-check">✓</div><span class="section-kicker">WELL, THIS IS EXCITING</span><h1>Your order is in! <span>✳</span></h1><p class="confirmation-intro">We’re getting your good things together. Sit tight — they’ll be at your door soon.</p>
+        <div class="order-number-box"><span>ORDER NUMBER</span><strong id="confirmationOrderId"></strong><small id="confirmationEta"></small></div>
+        <div class="confirmation-details"><h2>Delivery details</h2><p id="confirmationAddress"></p><h2>Your goodies</h2><div id="confirmationItems"></div><div class="confirmation-total"><span>Demo total</span><b id="confirmationTotal"></b></div></div>
+        <div class="demo-disclaimer">Demo checkout only — no payment was processed and no real delivery has been scheduled.</div>
+        <a class="back-home-button" href="/">Back to the good stuff <span>→</span></a>
+      </section>
+    </main>
+    <footer class="checkout-footer"><a class="brand footer-brand" href="/"><span class="brand-mark">q</span><span>quick<span class="brand-green">basket</span></span></a><span>Good groceries. Good days. © 2026 QuickBasket</span><span>Demo checkout · No real payment</span></footer>
+    <script src="/checkout.js"></script>
+  </body>
+</html>

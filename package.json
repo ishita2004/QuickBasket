@@ -1,0 +1,17 @@
+{
+  "name": "zepto-microservices",
+  "private": true,
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "workspaces": [
+    "apps/catalog-service",
+    "apps/genai-media-service"
+  ],
+  "scripts": {
+    "dev:demo": "node apps/demo-server/server.mjs",
+    "dev:catalog": "npm run dev -w @zepto/catalog-service",
+    "dev:media": "npm run dev -w @zepto/genai-media-service",
+    "typecheck": "npm run typecheck -w @zepto/catalog-service && npm run typecheck -w @zepto/genai-media-service"
+  }
+}
